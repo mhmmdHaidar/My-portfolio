@@ -161,6 +161,49 @@ export const portfolioData = {
       }
     },
     {
+      id: "proj-7",
+      title: "Netto — Marketplace HPP & Margin Calculator",
+      category: { id: "Web", en: "Web" },
+      shortDesc: {
+        id: "Kalkulator HPP, simulasi potongan admin marketplace 2026 (Shopee & Tokopedia/TikTok Shop), dan rekomendasi harga jual berbasis browser.",
+        en: "Browser-based COGS (HPP), 2026 marketplace fee simulator (Shopee & Tokopedia/TikTok Shop), and selling price recommendation calculator."
+      },
+      fullDesc: {
+        id: "Netto adalah aplikasi web kalkulator profitabilitas khusus seller e-commerce Indonesia yang memproses seluruh perhitungan 100% di browser tanpa perlu login atau mengirim data ke server. Dilengkapi rincian HPP & operasional, preset potongan marketplace 2026 (Shopee Non-Mall, Tokopedia / TikTok Shop, serta Kustom) lengkap dengan batas maksimal (cap) biaya program, biaya proses pesanan, toggle PPh Pasal 22 (0,5%), mode Cek Profit dan Rekomendasi Harga Jual Minimum dengan pembulatan otomatis, grafik donat proporsi harga jual, tabel komparasi lintas marketplace, katalog SKU tersimpan di LocalStorage dengan fitur ekspor CSV, serta modal kamus 18 istilah bisnis yang dapat dicari.",
+        en: "Netto is a 100% client-side profitability calculator built for Indonesian e-commerce sellers with zero login or server data transmission. It includes itemized COGS (HPP) & operational breakdowns, editable 2026 marketplace fee presets (Shopee Non-Mall, Tokopedia / TikTok Shop, and Custom) with promo fee caps, order processing fees, and PPh Article 22 (0.5%) tax toggle, dual Profit Check & Minimum Price Recommendation modes with automatic price rounding, an interactive SVG donut proportion chart, a side-by-side cross-marketplace comparison table, a LocalStorage-persisted SKU catalog with CSV export, and a searchable 18-term business glossary modal."
+      },
+      thumbnail: "/assets/netto/n1.webp",
+      images: [
+        "/assets/netto/n1.webp",
+        "/assets/netto/n2.webp",
+        "/assets/netto/n3.webp",
+        "/assets/netto/n4.webp",
+        "/assets/netto/n5.webp",
+        "/assets/netto/n6.webp"
+      ],
+      tags: ["React", "Vite", "Tailwind CSS v4", "JavaScript ES6+", "LocalStorage", "CSV Export"],
+      liveUrl: "https://netto-neon-theta.vercel.app/",
+      githubUrl: "https://github.com/mhmmdHaidar/Netto",
+      features: {
+        id: [
+          "Rincian Modal HPP & Preset Potongan Marketplace 2026 (Shopee, Tokopedia/TikTok Shop, Kustom)",
+          "Mode Cek Profit & Rekomendasi Harga Jual Minimum dengan Pembulatan Otomatis (Rp100 / Rp500)",
+          "Grafik Donat Proporsi Harga Jual (Modal, Potongan Platform, & Laba Bersih) + Alert Kesehatan Margin",
+          "Tabel Komparasi Profitabilitas Lintas Marketplace dengan Penanda Opsi Terbaik",
+          "Katalog Daftar SKU Lokal (LocalStorage), Muat 3 Skenario Contoh, & Ekspor CSV",
+          "Modal Petunjuk & Kamus Bisnis Interaktif (18 Istilah) dengan Pencarian & Filter Kategori"
+        ],
+        en: [
+          "COGS (HPP) Breakdown & 2026 Marketplace Fee Presets (Shopee, Tokopedia/TikTok Shop, Custom)",
+          "Profit Check & Minimum Selling Price Recommendation Modes with Auto-Rounding (Rp100 / Rp500)",
+          "Interactive Price Proportion Donut Chart (COGS, Platform Fees, & Net Profit) + Margin Health Alerts",
+          "Side-by-Side Cross-Marketplace Comparison Table Highlighting the Best Option",
+          "LocalStorage SKU Catalog with 3 Curated Sample Scenarios & 1-Click CSV Export",
+          "Searchable & Filterable Help & Terminology Glossary Modal (18 Entries)"
+        ]
+      }
+    },
+    {
       id: "proj-1",
       title: "Monoalphabetic Cipher",
       category: { id: "Web", en: "Web" },
