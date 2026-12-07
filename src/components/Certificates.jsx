@@ -8,14 +8,17 @@ import { useModalBehavior } from '../hooks/useModalBehavior';
 export default function Certificates() {
   const { language, t } = useLanguage();
   const { certificates } = portfolioData;
-  const [visibleCount, setVisibleCount] = useState(3);
+  const [visibleCount, setVisibleCount] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 1024 ? 4 : 3
+  );
   const [selectedCert, setSelectedCert] = useState(null);
 
   const closeModal = useCallback(() => setSelectedCert(null), []);
   useModalBehavior(Boolean(selectedCert), closeModal);
 
   const handleShowMore = () => {
-    setVisibleCount((prev) => prev + 3);
+    const step = typeof window !== 'undefined' && window.innerWidth < 1024 ? 4 : 3;
+    setVisibleCount((prev) => prev + step);
   };
 
   const handleImageKeyDown = (event, cert) => {
@@ -30,7 +33,7 @@ export default function Certificates() {
       id="certificates"
       className="relative py-20 md:py-28 bg-transparent bg-dot-grid overflow-hidden print:block print:py-5 print:h-auto print:overflow-visible"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <div className="text-center mb-12 print:mb-6">
           <h2 className="text-[2.5rem] sm:text-[3.5rem] md:text-[4rem] font-black text-black leading-[1.05] tracking-tight italic">
             {t('txt_certificates')}
@@ -41,7 +44,7 @@ export default function Certificates() {
         </div>
 
         {/* Certificates Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 print:grid-cols-3 print:gap-4 print:mb-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 print:grid-cols-3 print:gap-4 print:mb-4">
           {certificates?.map((cert, idx) => {
             const isHidden = idx >= visibleCount;
             return (
@@ -51,7 +54,7 @@ export default function Certificates() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className={`group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col print:break-inside-avoid print:!opacity-100 print:!transform-none print:border-gray-200 print:shadow-none ${
+                className={`group bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col print:break-inside-avoid print:!opacity-100 print:!transform-none print:border-gray-200 print:shadow-none ${
                   isHidden ? 'hidden print:flex' : ''
                 }`}
               >
@@ -73,29 +76,29 @@ export default function Certificates() {
                   />
 
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center print:hidden">
-                    <span className="px-5 py-2.5 bg-white text-black font-semibold text-sm rounded-full scale-90 group-hover:scale-100 transition-all duration-300 shadow-xl">
+                    <span className="px-3 py-1.5 sm:px-5 sm:py-2.5 bg-white text-black font-semibold text-xs sm:text-sm rounded-full scale-90 group-hover:scale-100 transition-all duration-300 shadow-xl">
                       {t('btn_view_document')}
                     </span>
                   </div>
                 </div>
 
                 {/* Certificate Details */}
-                <div className="p-6 flex-1 flex flex-col justify-between print:p-3">
+                <div className="p-3 sm:p-5 md:p-6 flex-1 flex flex-col justify-between print:p-3">
                   <div>
-                    <h3 className="font-bold text-black text-lg mb-2 leading-tight line-clamp-2 print:text-sm print:mb-1">
+                    <h3 className="font-bold text-black text-xs sm:text-base md:text-lg mb-1 sm:mb-2 leading-tight line-clamp-2 print:text-sm print:mb-1">
                       {cert.title}
                     </h3>
                     {cert.description && (
-                      <p className="text-sm text-gray-600 leading-relaxed line-clamp-3 print:text-[10px] print:leading-tight">
+                      <p className="text-[11px] sm:text-sm text-gray-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3 print:text-[10px] print:leading-tight">
                         {getLocalized(cert.description, language)}
                       </p>
                     )}
                   </div>
-                  <div className="flex items-center justify-between mt-5 border-t border-gray-100 pt-4 print:mt-2 print:pt-2">
-                    <span className="text-sm font-semibold text-gray-800 line-clamp-1 print:text-[10px]">
+                  <div className="flex items-center justify-between gap-1.5 mt-3 sm:mt-5 border-t border-gray-100 pt-2.5 sm:pt-4 print:mt-2 print:pt-2">
+                    <span className="text-[11px] sm:text-sm font-semibold text-gray-800 line-clamp-1 print:text-[10px]">
                       {cert.issuer}
                     </span>
-                    <span className="text-xs font-bold text-gray-600 bg-gray-100 px-3 py-1 rounded-full shrink-0 print:px-2 print:py-0 print:text-[9px]">
+                    <span className="text-[10px] sm:text-xs font-bold text-gray-600 bg-gray-100 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full shrink-0 print:px-2 print:py-0 print:text-[9px]">
                       {cert.year}
                     </span>
                   </div>
