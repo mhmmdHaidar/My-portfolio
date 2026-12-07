@@ -400,6 +400,17 @@ export const portfolioData = {
   ],
   certificates: [
     {
+      id: "cert-6",
+      image: "/assets/certificates/audit_it.webp",
+      title: "Sharing Knowledge — Behind the System: How IT Audit Uncovers the Facts",
+      issuer: "Sharing Knowledge Webinar",
+      year: "2026",
+      description: {
+        id: "Mengikuti sesi Sharing Knowledge mengenai peran dan proses IT Audit dalam mengevaluasi keandalan sistem informasi, mengidentifikasi risiko dan celah kontrol, serta mengungkap fakta berbasis bukti di balik operasional teknologi.",
+        en: "Participated in a Sharing Knowledge session on the role and process of IT Audit in evaluating information system reliability, identifying risks and control gaps, and uncovering evidence-based facts behind technology operations."
+      }
+    },
+    {
       id: "cert-1",
       image: "/assets/certificates/wpu.webp",
       title: "Course Laravel WPU",
