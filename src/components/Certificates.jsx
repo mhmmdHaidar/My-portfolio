@@ -94,13 +94,22 @@ export default function Certificates() {
                       </p>
                     )}
                   </div>
-                  <div className="flex items-center justify-between gap-1.5 mt-3 sm:mt-5 border-t border-gray-100 pt-2.5 sm:pt-4 print:mt-2 print:pt-2">
-                    <span className="text-[11px] sm:text-sm font-semibold text-gray-800 line-clamp-1 print:text-[10px]">
-                      {cert.issuer}
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-bold text-gray-600 bg-gray-100 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full shrink-0 print:px-2 print:py-0 print:text-[9px]">
-                      {cert.year}
-                    </span>
+                  <div className="mt-3 sm:mt-5 border-t border-gray-100 pt-2.5 sm:pt-4 print:mt-2 print:pt-2 space-y-2.5 sm:space-y-3">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="text-[11px] sm:text-sm font-semibold text-gray-800 line-clamp-1 print:text-[10px]">
+                        {cert.issuer}
+                      </span>
+                      <span className="text-[10px] sm:text-xs font-bold text-gray-600 bg-gray-100 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full shrink-0 print:px-2 print:py-0 print:text-[9px]">
+                        {cert.year}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCert(cert)}
+                      className="w-full py-1.5 sm:py-2 rounded-lg sm:rounded-xl border border-gray-200 text-[11px] sm:text-xs font-semibold text-gray-700 hover:bg-black hover:text-white hover:border-black transition-colors print:hidden"
+                    >
+                      {t('btn_cert_detail')}
+                    </button>
                   </div>
                 </div>
               </motion.div>
@@ -122,39 +131,62 @@ export default function Certificates() {
         )}
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Certificate Detail Modal */}
       <AnimatePresence>
         {selectedCert && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closeModal}
-              className="fixed inset-0 bg-black/90 backdrop-blur-md cursor-pointer"
+              className="fixed inset-0 bg-black/75 backdrop-blur-sm cursor-pointer"
             />
             <motion.div
               role="dialog"
               aria-modal="true"
-              aria-label={selectedCert.title}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-4xl z-10 mx-auto flex flex-col items-center justify-center"
+              aria-labelledby="cert-modal-title"
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              className="relative w-full max-w-2xl bg-white rounded-2xl overflow-hidden shadow-2xl z-10 max-h-[90vh] overflow-y-auto"
             >
               <button
                 type="button"
                 onClick={closeModal}
-                aria-label="Close certificate preview"
-                className="absolute -top-12 right-0 md:-right-8 p-2 text-white/70 hover:text-white transition-colors hover:rotate-90 duration-300"
+                aria-label="Close certificate details"
+                className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center text-gray-700 hover:text-black shadow-sm transition-colors"
               >
-                <X size={28} />
+                <X size={16} />
               </button>
-              <img
-                src={selectedCert.image}
-                alt={selectedCert.title}
-                className="w-full h-auto max-h-[85vh] object-contain rounded-xl shadow-2xl"
-              />
+
+              <div className="bg-gray-950/5 border-b border-gray-100 flex items-center justify-center">
+                <img
+                  src={selectedCert.image}
+                  alt={selectedCert.title}
+                  className="w-full h-auto max-h-[55vh] object-contain"
+                />
+              </div>
+
+              <div className="p-6 sm:p-8 space-y-4">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 id="cert-modal-title" className="text-lg sm:text-2xl font-extrabold text-black leading-snug">
+                    {selectedCert.title}
+                  </h3>
+                  <span className="shrink-0 px-3 py-1 rounded-full bg-gray-100 text-xs font-bold text-gray-700">
+                    {selectedCert.year}
+                  </span>
+                </div>
+
+                <p className="text-xs sm:text-sm font-semibold text-gray-500">{selectedCert.issuer}</p>
+
+                {selectedCert.description && (
+                  <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed pt-2 border-t border-gray-100">
+                    {getLocalized(selectedCert.description, language)}
+                  </p>
+                )}
+              </div>
             </motion.div>
           </div>
         )}
