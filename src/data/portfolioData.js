@@ -204,6 +204,57 @@ export const portfolioData = {
       }
     },
     {
+      id: "proj-8",
+      title: "Sora Style — Fashion E-Commerce Platform",
+      category: { id: "Web", en: "Web" },
+      shortDesc: {
+        id: "Platform e-commerce fashion full-stack berbasis Laravel 11 & MySQL dengan fitur voucher diskon, checkout multi-alamat, panel admin, dan ekspor laporan PDF/Excel.",
+        en: "Full-stack Laravel 11 & MySQL fashion e-commerce platform featuring coupon codes, multi-address checkout, an admin CMS, and PDF/Excel report exports."
+      },
+      fullDesc: {
+        id: "Sora Style adalah aplikasi web e-commerce fashion full-stack yang dibangun menggunakan Laravel 11 (PHP 8.2), MySQL, Blade, Bootstrap 5, jQuery, dan Swiper.js. Mencakup etalase toko bergaya editorial (hero slider, kategori, hot deals, featured products), katalog dengan filter multi-kategori, brand, dan slider rentang harga, pencarian live AJAX, keranjang belanja & wishlist dengan sistem kupon diskon (fixed/persen), alur checkout dengan pemilihan alamat & rekening bank transfer, manajemen pesanan pelanggan, serta dashboard admin lengkap (CRUD Produk dengan Intervention Image, Kategori, Brand, Kupon, Slide, Bank, Pesanan, Pengguna) hingga ekspor laporan Order, User, dan Produk ke PDF (DomPDF) dan Excel (Maatwebsite Excel).",
+        en: "Sora Style is a full-stack fashion e-commerce web application built with Laravel 11 (PHP 8.2), MySQL, Blade, Bootstrap 5, jQuery, and Swiper.js. It encompasses an editorial storefront (hero slider, category carousel, hot deals, featured products), a catalog with multi-facet category, brand, and price range filters, real-time AJAX search, shopping cart & wishlist with a coupon/voucher engine, multi-address & bank-transfer checkout, customer order tracking, and a comprehensive Admin Panel (CRUD for Products with Intervention Image, Categories, Brands, Coupons, Slides, Bank Accounts, Orders, Users) plus date-filtered PDF (DomPDF) and Excel (Maatwebsite Excel) report exports."
+      },
+      thumbnail: "/assets/sorastyle/ss1.webp",
+      images: [
+        "/assets/sorastyle/ss1.webp",
+        "/assets/sorastyle/ss2.webp",
+        "/assets/sorastyle/ss3.webp",
+        "/assets/sorastyle/ss4.webp",
+        "/assets/sorastyle/ss5.webp",
+        "/assets/sorastyle/ss6.webp",
+        "/assets/sorastyle/ss7.webp",
+        "/assets/sorastyle/ss8.webp",
+        "/assets/sorastyle/ss9.webp",
+        "/assets/sorastyle/ss10.webp",
+        "/assets/sorastyle/ss11.webp",
+        "/assets/sorastyle/ss12.webp",
+        "/assets/sorastyle/ss13.webp",
+        "/assets/sorastyle/ss14.webp",
+        "/assets/sorastyle/ss15.webp",
+        "/assets/sorastyle/ss16.webp"
+      ],
+      tags: ["Laravel 11", "MySQL", "Blade", "Bootstrap 5", "jQuery", "DomPDF & Excel"],
+      liveUrl: "#",
+      githubUrl: "https://github.com/mhmmdHaidar/E-commerce-projek",
+      features: {
+        id: [
+          "Etalase Editorial, Katalog Multi-Filter (Kategori, Brand, Harga) & Pencarian Live AJAX",
+          "Keranjang Belanja, Wishlist & Sistem Kupon Diskon (Fixed & Persentase)",
+          "Checkout Terintegrasi Multi-Alamat, Pemilihan Rekening Bank & Pelacakan Pesanan",
+          "Panel Admin Lengkap (Produk, Kategori, Brand, Kupon, Slide, Bank, Pesanan & User)",
+          "Ekspor Laporan Pesanan, Pengguna & Produk Berdasarkan Rentang Tanggal ke PDF & Excel"
+        ],
+        en: [
+          "Editorial Storefront, Multi-Facet Catalog Filtering (Category, Brand, Price) & Live AJAX Search",
+          "Shopping Cart, Wishlist & Coupon/Voucher Engine (Fixed & Percentage Discounts)",
+          "Multi-Address Checkout, Bank Transfer Selection & Customer Order Tracking",
+          "Full Admin Panel (Products, Categories, Brands, Coupons, Slides, Banks, Orders & Users)",
+          "Date-Filtered Order, User & Product Report Exports to PDF & Excel"
+        ]
+      }
+    },
+    {
       id: "proj-1",
       title: "Monoalphabetic Cipher",
       category: { id: "Web", en: "Web" },
