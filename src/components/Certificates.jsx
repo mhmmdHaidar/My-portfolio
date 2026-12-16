@@ -1,6 +1,6 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
+import { Maximize2, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { useLanguage, getLocalized } from '../context/LanguageContext';
 import { useModalBehavior } from '../hooks/useModalBehavior';
@@ -12,9 +12,26 @@ export default function Certificates() {
     typeof window !== 'undefined' && window.innerWidth < 1024 ? 4 : 3
   );
   const [selectedCert, setSelectedCert] = useState(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
-  const closeModal = useCallback(() => setSelectedCert(null), []);
-  useModalBehavior(Boolean(selectedCert), closeModal);
+  useEffect(() => {
+    setIsFullscreen(false);
+  }, [selectedCert?.id]);
+
+  const closeModal = useCallback(() => {
+    setIsFullscreen(false);
+    setSelectedCert(null);
+  }, []);
+
+  const handleEscapeOrClose = useCallback(() => {
+    if (isFullscreen) {
+      setIsFullscreen(false);
+    } else {
+      setSelectedCert(null);
+    }
+  }, [isFullscreen]);
+
+  useModalBehavior(Boolean(selectedCert), handleEscapeOrClose);
 
   const handleShowMore = () => {
     const step = typeof window !== 'undefined' && window.innerWidth < 1024 ? 4 : 3;
@@ -161,12 +178,24 @@ export default function Certificates() {
                 <X size={16} />
               </button>
 
-              <div className="bg-gray-950/5 border-b border-gray-100 flex items-center justify-center">
+              <div className="relative bg-gray-950/5 border-b border-gray-100 flex items-center justify-center">
                 <img
                   src={selectedCert.image}
                   alt={selectedCert.title}
-                  className="w-full h-auto max-h-[55vh] object-contain"
+                  onClick={() => setIsFullscreen(true)}
+                  className="w-full h-auto max-h-[55vh] object-contain cursor-zoom-in"
                 />
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsFullscreen(true);
+                  }}
+                  aria-label="View fullscreen"
+                  className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-sm text-white flex items-center justify-center shadow-md transition-colors z-10"
+                >
+                  <Maximize2 size={15} />
+                </button>
               </div>
 
               <div className="p-6 sm:p-8 space-y-4">
@@ -188,6 +217,56 @@ export default function Certificates() {
                 )}
               </div>
             </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Fullscreen Certificate Lightbox */}
+      <AnimatePresence>
+        {selectedCert && isFullscreen && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedCert.title} preview`}
+            className="fixed inset-0 z-[110] flex items-center justify-center"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsFullscreen(false)}
+              className="fixed inset-0 bg-black/95 backdrop-blur-md cursor-pointer"
+            />
+
+            {/* Top bar */}
+            <div className="fixed top-0 left-0 right-0 z-20 flex items-center justify-between px-4 sm:px-8 py-4 pointer-events-none">
+              <span className="pointer-events-auto text-white/90 text-sm font-semibold truncate max-w-[75vw]">
+                {selectedCert.title}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => setIsFullscreen(false)}
+                aria-label="Close fullscreen preview"
+                className="pointer-events-auto w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Image stage */}
+            <div className="relative z-10 flex items-center justify-center w-full h-full px-4 sm:px-12 py-16 pointer-events-none">
+              <motion.img
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.2 }}
+                src={selectedCert.image}
+                alt={`${selectedCert.title} fullscreen preview`}
+                onClick={(e) => e.stopPropagation()}
+                className="pointer-events-auto max-h-[84vh] max-w-[92vw] w-auto h-auto object-contain rounded-lg shadow-2xl select-none"
+              />
+            </div>
           </div>
         )}
       </AnimatePresence>
