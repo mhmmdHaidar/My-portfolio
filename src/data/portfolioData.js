@@ -255,6 +255,45 @@ export const portfolioData = {
       }
     },
     {
+      id: "proj-9",
+      title: "Bagas Barbershop — Premium Grooming Landing Page",
+      category: { id: "Web", en: "Web" },
+      shortDesc: {
+        id: "Landing page barbershop modern berbasis React 19 & Tailwind CSS v4 dengan animasi hero sinematik, kartu layanan 3D tilt, lookbook parallax, dan booking WhatsApp.",
+        en: "Modern barbershop landing page built with React 19 & Tailwind CSS v4 featuring a cinematic scroll-driven hero, 3D tilt service cards, parallax lookbook, and WhatsApp booking."
+      },
+      fullDesc: {
+        id: "Bagas Barbershop adalah website landing page bergaya modern dan elegan yang dibangun dengan React 19, Vite, Tailwind CSS v4, dan Framer Motion. Menghadirkan pengalaman visual interaktif mulai dari hero sinematik berbasis scroll (split-door reveal & animasi gunting wipe-cut), tombol magnetik, kartu layanan dengan efek 3D tilt, galeri lookbook 3 kolom parallax otomatis, profil & statistik cabang, testimoni pelanggan, direktori multi-cabang terintegrasi Google Maps & booking WhatsApp per cabang, mode Gelap/Terang, lazy-loaded sections, serta struktur SEO JSON-LD LocalBusiness.",
+        en: "Bagas Barbershop is a modern, elegant grooming landing page built with React 19, Vite, Tailwind CSS v4, and Framer Motion. It delivers rich interactive experiences including a scroll-driven cinematic hero (split-door reveal & giant scissor wipe-cut animation), magnetic CTA buttons, 3D tilt service cards with pre-filled WhatsApp booking, a continuous 3-column parallax masonry lookbook, brand statistics, customer testimonials, a multi-branch locator with Google Maps & branch-specific WhatsApp booking, Dark/Light mode, lazy-loaded below-the-fold sections, and LocalBusiness JSON-LD SEO metadata."
+      },
+      thumbnail: "/assets/bagasbarbershop/bb1.webp",
+      images: [
+        "/assets/bagasbarbershop/bb1.webp",
+        "/assets/bagasbarbershop/bb2.webp",
+        "/assets/bagasbarbershop/bb3.webp",
+        "/assets/bagasbarbershop/bb4.webp"
+      ],
+      tags: ["React 19", "Vite", "Tailwind CSS v4", "Framer Motion", "Lucide React"],
+      liveUrl: "#",
+      githubUrl: "https://github.com/mhmmdHaidar/BagasBarbershop",
+      features: {
+        id: [
+          "Hero Sinematik Berbasis Scroll (Split-Door Reveal, Animasi Gunting Wipe-Cut & Magnetic Button)",
+          "Kartu Layanan Interaktif dengan Efek 3D Tilt & Direct Booking WhatsApp Otomatis",
+          "Galeri Lookbook Masonry 3 Kolom dengan Animasi Parallax Berkelanjutan",
+          "Direktori Multi-Cabang dengan Tautan Google Maps, Booking per Cabang & Floating WhatsApp",
+          "Mode Gelap / Terang (Dark/Light Mode), Lazy Loading Komponen & SEO JSON-LD LocalBusiness"
+        ],
+        en: [
+          "Scroll-Driven Cinematic Hero (Split-Door Reveal, Scissor Wipe-Cut Animation & Magnetic Buttons)",
+          "Interactive 3D Tilt Service Cards with Pre-Filled WhatsApp Booking Links",
+          "Continuous 3-Column Parallax Masonry Haircut Lookbook Gallery",
+          "Multi-Branch Locator with Google Maps, Per-Branch WhatsApp Booking & Floating CTA",
+          "Dark / Light Mode Toggle, Below-the-Fold Lazy Loading & LocalBusiness JSON-LD SEO"
+        ]
+      }
+    },
+    {
       id: "proj-1",
       title: "Monoalphabetic Cipher",
       category: { id: "Web", en: "Web" },
