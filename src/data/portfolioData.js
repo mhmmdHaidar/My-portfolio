@@ -49,6 +49,16 @@ export const portfolioData = {
   ],
   experiences: [
     {
+      period: { id: "19 Okt 2026 - 18 Jan 2027", en: "Oct 19, 2026 - Jan 18, 2027" },
+      role: { id: "Web Developer Intern (GIS Portal)", en: "Web Developer Intern (GIS Portal)" },
+      company: "Ditjen Bina Pembangunan Daerah — Kementerian Dalam Negeri RI",
+      description: {
+        id: "Mengembangkan Portal GIS sisi pengguna (User-Facing) untuk pemetaan data urusan pemerintahan di 38 provinsi dan 514 kabupaten/kota menggunakan CodeIgniter 3, PostgreSQL, Leaflet.js, dan Highcharts. Berkolaborasi dengan mentor dalam membangun katalog data multi-filter berbasis AJAX, optimasi query hierarki dataset, pembacaan file Excel BLOB, REST API JSON, serta dashboard statistik kepatuhan SPM nasional.",
+        en: "Developed the user-facing GIS portal mapping regional government affairs data across 38 provinces and 514 regencies/cities using CodeIgniter 3, PostgreSQL, Leaflet.js, and Highcharts. Collaborated with mentor to deliver an AJAX multi-filter data catalog, optimized hierarchical dataset queries, Excel BLOB streaming, a JSON REST API, and an executive national SPM compliance analytics dashboard."
+      },
+      skills: ["CodeIgniter 3", "PHP", "PostgreSQL", "Leaflet.js", "Highcharts", "jQuery & AJAX", "REST API"]
+    },
+    {
       period: { id: "2024 - Sekarang", en: "2024 - Present" },
       role: { id: "Full-Stack Web Developer", en: "Full-Stack Web Developer" },
       company: "Freelance / Independent Projects",
@@ -116,6 +126,46 @@ export const portfolioData = {
   ],
   projects: [
     {
+      id: "proj-10",
+      title: "GIS Data Bangda — Kemendagri RI",
+      category: { id: "Web", en: "Web" },
+      shortDesc: {
+        id: "Portal GIS publik Ditjen Bangda Kemendagri RI (proyek magang) untuk memetakan data urusan pemerintahan di 38 provinsi & 514 kab/kota dengan Leaflet.js dan Highcharts.",
+        en: "Public GIS portal for Ditjen Bangda, Ministry of Home Affairs RI (internship project) mapping regional government affairs across 38 provinces & 514 regencies/cities."
+      },
+      fullDesc: {
+        id: "Sistem Informasi Geografis (GIS) Data Bangda yang dikembangkan pada masa magang di Direktorat Jenderal Bina Pembangunan Daerah (Ditjen Bangda) Kementerian Dalam Negeri RI. Pada proyek ini, saya berfokus mengembangkan sisi antarmuka pengguna (User GIS Portal) berbasis CodeIgniter 3, PostgreSQL, Leaflet.js, dan Highcharts yang terintegrasi dengan data urusan daerah dari panel admin. Portal ini mencakup peta interaktif nasional 38 provinsi & 514 kab/kota (layer Peta/Satelit/Topografi & MarkerCluster), drill-down profil wilayah, katalog data multi-filter berbasis AJAX, tabel hierarki dataset teroptimasi tanpa N+1 query, pembacaan file Excel (XLSX) BLOB, endpoint REST API JSON, serta dashboard statistik kepatuhan SPM nasional.",
+        en: "A Geographic Information System (GIS) portal developed during an internship at the Directorate General of Regional Development (Ditjen Bangda), Ministry of Home Affairs of the Republic of Indonesia. I focused on building the user-facing GIS portal using CodeIgniter 3, PostgreSQL, Leaflet.js, and Highcharts, seamlessly displaying regional government affairs data managed through the admin system. Features include an interactive national map covering 38 provinces & 514 regencies/cities (Street/Satellite/Topo layers & MarkerCluster), regional drill-down profiles, an AJAX multi-filter data catalog, N+1-optimized hierarchical dataset views, database BLOB Excel (XLSX) streaming, a JSON REST API endpoint, and an executive Highcharts compliance analytics dashboard."
+      },
+      thumbnail: "/assets/project/gis-kemendagri/gk1.webp",
+      images: [
+        "/assets/project/gis-kemendagri/gk1.webp",
+        "/assets/project/gis-kemendagri/gk2.webp",
+        "/assets/project/gis-kemendagri/gk3.webp",
+        "/assets/project/gis-kemendagri/gk4.webp",
+        "/assets/project/gis-kemendagri/gk5.webp"
+      ],
+      tags: ["CodeIgniter 3", "PHP", "PostgreSQL", "Leaflet.js", "Highcharts", "REST API"],
+      liveUrl: "#",
+      githubUrl: "#",
+      features: {
+        id: [
+          "Peta GIS Interaktif 38 Provinsi & 514 Kab/Kota (Leaflet.js, MarkerCluster & 3 Layer Peta/Satelit/Topografi)",
+          "Eksplorasi Drill-Down Profil Provinsi & Kabupaten/Kota Lengkap dengan Konteks Wilayah Tetangga",
+          "Katalog Data Bangda Multi-Filter (Provinsi, Kab/Kota, Urusan, Tahun, Jenis Data) Berbasis AJAX",
+          "Detail Dataset Hierarki (Bebas N+1 Query), Viewer Binary Excel (XLSX) BLOB & Endpoint REST API JSON",
+          "Dashboard Laporan & Statistik Kepatuhan SPM Nasional Interaktif dengan Highcharts"
+        ],
+        en: [
+          "Interactive GIS Map Across 38 Provinces & 514 Regencies/Cities (Leaflet.js, MarkerCluster & 3 Base Layers)",
+          "Provincial & Regency/City Drill-Down Profiles with Neighboring Region Map Context",
+          "AJAX Multi-Filter Data Catalog (Province, Regency, Sectoral Affairs, Year & Dataset Type)",
+          "Hierarchical Dataset Detail View (N+1 Query Optimized), Database BLOB Excel (XLSX) Reader & JSON REST API",
+          "Executive National SPM Compliance & Sectoral Analytics Dashboard Powered by Highcharts"
+        ]
+      }
+    },
+    {
       id: "proj-6",
       title: "Uangku — Personal Finance PWA",
       category: { id: "Web", en: "Web" },
@@ -127,16 +177,16 @@ export const portfolioData = {
         id: "Uangku adalah aplikasi Progressive Web App (PWA) manajemen keuangan pribadi berbasis Laravel, Inertia.js, React, Supabase, dan Tailwind CSS yang dirancang mobile-first dengan dukungan mode gelap/terang. Pengguna dapat mengelola banyak dompet (Bank, Cash, E-Wallet, Investasi) bergaya kartu digital yang dapat dikustomisasi, mencatat pemasukan, pengeluaran, dan transfer antar dompet secara cepat, mengatur anggaran bulanan per kategori, menganalisis tren arus kas & rasio tabungan dengan grafik interaktif, mengekspor laporan CSV, hingga mengikuti tur panduan 9 langkah dan bertanya langsung lewat asisten Tupi.",
         en: "Uangku is a mobile-first Personal Finance Progressive Web App (PWA) built with Laravel, Inertia.js, React, Supabase, and Tailwind CSS with full Light/Dark mode support. Users can manage multiple wallets (Bank, Cash, E-Wallet, Investment) styled as customizable digital cards, quickly record income, expenses, and balance-neutral inter-wallet transfers, set monthly category budgets, analyze cashflow trends and savings ratios with interactive charts, export filtered CSV reports, and explore features via a 9-step mascot-guided onboarding tour and built-in Tupi Q&A assistant."
       },
-      thumbnail: "/assets/uangku/u1.webp",
+      thumbnail: "/assets/project/uangku/u1.webp",
       images: [
-        "/assets/uangku/u1.webp",
-        "/assets/uangku/u2.webp",
-        "/assets/uangku/u3.webp",
-        "/assets/uangku/u4.webp",
-        "/assets/uangku/u5.webp",
-        "/assets/uangku/u6.webp",
-        "/assets/uangku/u7.webp",
-        "/assets/uangku/u8.webp"
+        "/assets/project/uangku/u1.webp",
+        "/assets/project/uangku/u2.webp",
+        "/assets/project/uangku/u3.webp",
+        "/assets/project/uangku/u4.webp",
+        "/assets/project/uangku/u5.webp",
+        "/assets/project/uangku/u6.webp",
+        "/assets/project/uangku/u7.webp",
+        "/assets/project/uangku/u8.webp"
       ],
       tags: ["Laravel", "React", "Inertia.js", "Supabase", "Tailwind CSS", "PWA"],
       liveUrl: "https://uangku-beta-two.vercel.app/",
@@ -172,14 +222,14 @@ export const portfolioData = {
         id: "Netto adalah aplikasi web kalkulator profitabilitas khusus seller e-commerce Indonesia yang memproses seluruh perhitungan 100% di browser tanpa perlu login atau mengirim data ke server. Dilengkapi rincian HPP & operasional, preset potongan marketplace 2026 (Shopee Non-Mall, Tokopedia / TikTok Shop, serta Kustom) lengkap dengan batas maksimal (cap) biaya program, biaya proses pesanan, toggle PPh Pasal 22 (0,5%), mode Cek Profit dan Rekomendasi Harga Jual Minimum dengan pembulatan otomatis, grafik donat proporsi harga jual, tabel komparasi lintas marketplace, katalog SKU tersimpan di LocalStorage dengan fitur ekspor CSV, serta modal kamus 18 istilah bisnis yang dapat dicari.",
         en: "Netto is a 100% client-side profitability calculator built for Indonesian e-commerce sellers with zero login or server data transmission. It includes itemized COGS (HPP) & operational breakdowns, editable 2026 marketplace fee presets (Shopee Non-Mall, Tokopedia / TikTok Shop, and Custom) with promo fee caps, order processing fees, and PPh Article 22 (0.5%) tax toggle, dual Profit Check & Minimum Price Recommendation modes with automatic price rounding, an interactive SVG donut proportion chart, a side-by-side cross-marketplace comparison table, a LocalStorage-persisted SKU catalog with CSV export, and a searchable 18-term business glossary modal."
       },
-      thumbnail: "/assets/netto/n1.webp",
+      thumbnail: "/assets/project/netto/n1.webp",
       images: [
-        "/assets/netto/n1.webp",
-        "/assets/netto/n2.webp",
-        "/assets/netto/n3.webp",
-        "/assets/netto/n4.webp",
-        "/assets/netto/n5.webp",
-        "/assets/netto/n6.webp"
+        "/assets/project/netto/n1.webp",
+        "/assets/project/netto/n2.webp",
+        "/assets/project/netto/n3.webp",
+        "/assets/project/netto/n4.webp",
+        "/assets/project/netto/n5.webp",
+        "/assets/project/netto/n6.webp"
       ],
       tags: ["React", "Vite", "Tailwind CSS v4", "JavaScript ES6+", "LocalStorage", "CSV Export"],
       liveUrl: "https://netto-neon-theta.vercel.app/",
@@ -215,24 +265,24 @@ export const portfolioData = {
         id: "Sora Style adalah aplikasi web e-commerce fashion full-stack yang dibangun menggunakan Laravel 11 (PHP 8.2), MySQL, Blade, Bootstrap 5, jQuery, dan Swiper.js. Mencakup etalase toko bergaya editorial (hero slider, kategori, hot deals, featured products), katalog dengan filter multi-kategori, brand, dan slider rentang harga, pencarian live AJAX, keranjang belanja & wishlist dengan sistem kupon diskon (fixed/persen), alur checkout dengan pemilihan alamat & rekening bank transfer, manajemen pesanan pelanggan, serta dashboard admin lengkap (CRUD Produk dengan Intervention Image, Kategori, Brand, Kupon, Slide, Bank, Pesanan, Pengguna) hingga ekspor laporan Order, User, dan Produk ke PDF (DomPDF) dan Excel (Maatwebsite Excel).",
         en: "Sora Style is a full-stack fashion e-commerce web application built with Laravel 11 (PHP 8.2), MySQL, Blade, Bootstrap 5, jQuery, and Swiper.js. It encompasses an editorial storefront (hero slider, category carousel, hot deals, featured products), a catalog with multi-facet category, brand, and price range filters, real-time AJAX search, shopping cart & wishlist with a coupon/voucher engine, multi-address & bank-transfer checkout, customer order tracking, and a comprehensive Admin Panel (CRUD for Products with Intervention Image, Categories, Brands, Coupons, Slides, Bank Accounts, Orders, Users) plus date-filtered PDF (DomPDF) and Excel (Maatwebsite Excel) report exports."
       },
-      thumbnail: "/assets/sorastyle/ss1.webp",
+      thumbnail: "/assets/project/sorastyle/ss1.webp",
       images: [
-        "/assets/sorastyle/ss1.webp",
-        "/assets/sorastyle/ss2.webp",
-        "/assets/sorastyle/ss3.webp",
-        "/assets/sorastyle/ss4.webp",
-        "/assets/sorastyle/ss5.webp",
-        "/assets/sorastyle/ss6.webp",
-        "/assets/sorastyle/ss7.webp",
-        "/assets/sorastyle/ss8.webp",
-        "/assets/sorastyle/ss9.webp",
-        "/assets/sorastyle/ss10.webp",
-        "/assets/sorastyle/ss11.webp",
-        "/assets/sorastyle/ss12.webp",
-        "/assets/sorastyle/ss13.webp",
-        "/assets/sorastyle/ss14.webp",
-        "/assets/sorastyle/ss15.webp",
-        "/assets/sorastyle/ss16.webp"
+        "/assets/project/sorastyle/ss1.webp",
+        "/assets/project/sorastyle/ss2.webp",
+        "/assets/project/sorastyle/ss3.webp",
+        "/assets/project/sorastyle/ss4.webp",
+        "/assets/project/sorastyle/ss5.webp",
+        "/assets/project/sorastyle/ss6.webp",
+        "/assets/project/sorastyle/ss7.webp",
+        "/assets/project/sorastyle/ss8.webp",
+        "/assets/project/sorastyle/ss9.webp",
+        "/assets/project/sorastyle/ss10.webp",
+        "/assets/project/sorastyle/ss11.webp",
+        "/assets/project/sorastyle/ss12.webp",
+        "/assets/project/sorastyle/ss13.webp",
+        "/assets/project/sorastyle/ss14.webp",
+        "/assets/project/sorastyle/ss15.webp",
+        "/assets/project/sorastyle/ss16.webp"
       ],
       tags: ["Laravel 11", "MySQL", "Blade", "Bootstrap 5", "jQuery", "DomPDF & Excel"],
       liveUrl: "#",
@@ -266,12 +316,14 @@ export const portfolioData = {
         id: "Bagas Barbershop adalah website landing page bergaya modern dan elegan yang dibangun dengan React 19, Vite, Tailwind CSS v4, dan Framer Motion. Menghadirkan pengalaman visual interaktif mulai dari hero sinematik berbasis scroll (split-door reveal & animasi gunting wipe-cut), tombol magnetik, kartu layanan dengan efek 3D tilt, galeri lookbook 3 kolom parallax otomatis, profil & statistik cabang, testimoni pelanggan, direktori multi-cabang terintegrasi Google Maps & booking WhatsApp per cabang, mode Gelap/Terang, lazy-loaded sections, serta struktur SEO JSON-LD LocalBusiness.",
         en: "Bagas Barbershop is a modern, elegant grooming landing page built with React 19, Vite, Tailwind CSS v4, and Framer Motion. It delivers rich interactive experiences including a scroll-driven cinematic hero (split-door reveal & giant scissor wipe-cut animation), magnetic CTA buttons, 3D tilt service cards with pre-filled WhatsApp booking, a continuous 3-column parallax masonry lookbook, brand statistics, customer testimonials, a multi-branch locator with Google Maps & branch-specific WhatsApp booking, Dark/Light mode, lazy-loaded below-the-fold sections, and LocalBusiness JSON-LD SEO metadata."
       },
-      thumbnail: "/assets/bagasbarbershop/bb1.webp",
+      thumbnail: "/assets/project/bagasbarbershop/bb1.webp",
       images: [
-        "/assets/bagasbarbershop/bb1.webp",
-        "/assets/bagasbarbershop/bb2.webp",
-        "/assets/bagasbarbershop/bb3.webp",
-        "/assets/bagasbarbershop/bb4.webp"
+        "/assets/project/bagasbarbershop/bb1.webp",
+        "/assets/project/bagasbarbershop/bb2.webp",
+        "/assets/project/bagasbarbershop/bb3.webp",
+        "/assets/project/bagasbarbershop/bb4.webp",
+        "/assets/project/bagasbarbershop/bb5.webp",
+        "/assets/project/bagasbarbershop/bb6.webp"
       ],
       tags: ["React 19", "Vite", "Tailwind CSS v4", "Framer Motion", "Lucide React"],
       liveUrl: "#",
@@ -305,11 +357,11 @@ export const portfolioData = {
         id: "Aplikasi web ini merupakan transformasi dan modernisasi dari konsep tersebut ke dalam bentuk antarmuka web interaktif (React.js), yang memungkinkan pengguna untuk memvisualisasikan bagaimana permutasi kunci dan distribusi frekuensi karakter bekerja secara real-time.",
         en: "This web app is a transformation and modernization of the encryption concept into an interactive web interface (React.js), allowing users to visualize how key permutations and character frequency distributions work in real-time."
       },
-      thumbnail: "/assets/monoalphabetic/ma1.webp",
+      thumbnail: "/assets/project/monoalphabetic/ma1.webp",
       images: [
-        "/assets/monoalphabetic/ma1.webp",
-        "/assets/monoalphabetic/ma2.webp",
-        "/assets/monoalphabetic/ma3.webp"
+        "/assets/project/monoalphabetic/ma1.webp",
+        "/assets/project/monoalphabetic/ma2.webp",
+        "/assets/project/monoalphabetic/ma3.webp"
       ],
       tags: ["React", "Vanilla CSS", "JavaScript ES6+", "Vite"],
       liveUrl: "#",
@@ -341,12 +393,12 @@ export const portfolioData = {
         id: "Sistem manajemen stok & inventaris perusahaan dengan modul role-based access control (RBAC), audit logging, barcode scanner, dan laporan ekspor PDF/Excel.",
         en: "Company stock & inventory management system with role-based access control (RBAC), audit logging, barcode scanner, and PDF/Excel export reports."
       },
-      thumbnail: "/assets/smartinventory/smartinventory1.webp",
+      thumbnail: "/assets/project/smartinventory/smartinventory1.webp",
       images: [
-        "/assets/smartinventory/si2.webp",
-        "/assets/smartinventory/smartinventory1.webp",
-        "/assets/smartinventory/si3.webp",
-        "/assets/smartinventory/si4.webp"
+        "/assets/project/smartinventory/si2.webp",
+        "/assets/project/smartinventory/smartinventory1.webp",
+        "/assets/project/smartinventory/si3.webp",
+        "/assets/project/smartinventory/si4.webp"
       ],
       tags: ["Laravel 11", "MySQL", "Tailwind CSS", "Chart.js", "Alpine.js"],
       liveUrl: "#",
@@ -378,14 +430,14 @@ export const portfolioData = {
         id: "CareerAI adalah platform berbasis AI yang dirancang untuk membantu mahasiswa dan fresh graduate mempersiapkan diri menghadapi dunia kerja profesional. Dengan CareerAI, pengguna dapat mengunggah CV mereka dan mendapatkan analisis mendalam mengenai kekuatan, kelemahan, serta rekomendasi peningkatan yang dipersonalisasi. Selain itu, platform ini menyediakan fitur simulasi wawancara kerja interaktif yang menggunakan teknologi AI canggih untuk memberikan pengalaman wawancara yang realistis dan membantu pengguna membangun kepercayaan diri.",
         en: "CareerAI is an AI-driven platform designed to help students and fresh graduates prepare for the professional workforce. Users can upload their CV to receive an in-depth analysis of their strengths, weaknesses, and personalized improvement recommendations. Additionally, the platform features interactive AI mock interviews offering realistic experience to build user confidence."
       },
-      thumbnail: "/assets/career/c1.webp",
+      thumbnail: "/assets/project/career/c1.webp",
       images: [
-        "/assets/career/c1.webp",
-        "/assets/career/c2.webp",
-        "/assets/career/c3.webp",
-        "/assets/career/c4.webp",
-        "/assets/career/c5.webp",
-        "/assets/career/c6.webp"
+        "/assets/project/career/c1.webp",
+        "/assets/project/career/c2.webp",
+        "/assets/project/career/c3.webp",
+        "/assets/project/career/c4.webp",
+        "/assets/project/career/c5.webp",
+        "/assets/project/career/c6.webp"
       ],
       tags: ["Laravel", "React", "API Gemini", "Tailwind CSS", "MySQL", "Inertia.js"],
       liveUrl: "#",
@@ -417,11 +469,11 @@ export const portfolioData = {
         id: "Aplikasi website berkonsep Company Profile & Digital Menu untuk bisnis coffee shop. Dibangun dari hulu ke hilir memadukan keandalan Laravel sebagai backend dan React.js lewat jembatan Inertia.js untuk pengalaman antarmuka SPA (Single Page Application) yang mulus dengan tema visual yang modern.",
         en: "A Company Profile & Digital Menu web application for coffee shop businesses. Built end-to-end utilizing the reliability of Laravel as backend and React.js via Inertia.js for a smooth SPA (Single Page Application) interface, emphasizing a modern visual theme."
       },
-      thumbnail: "/assets/Coffeeshop/khi1.webp",
+      thumbnail: "/assets/project/coffeeshop/khi1.webp",
       images: [
-        "/assets/Coffeeshop/khi1.webp",
-        "/assets/Coffeeshop/khi2.webp",
-        "/assets/Coffeeshop/khi3.webp"
+        "/assets/project/coffeeshop/khi1.webp",
+        "/assets/project/coffeeshop/khi2.webp",
+        "/assets/project/coffeeshop/khi3.webp"
       ],
       tags: ["React", "Laravel", "Tailwind CSS", "Framer Motion", "Filament"],
       liveUrl: "#",
@@ -455,17 +507,17 @@ export const portfolioData = {
         id: "Aplikasi web undangan khitanan digital berkonsep mobile-first dengan estetika navy & emas bergaya geometris Islami. Dilengkapi animasi pembuka pintu ganda, personalisasi nama tamu melalui parameter URL (?to=), pengalih bahasa ID/EN instan, kontrol musik latar, hitung mundur acara, integrasi Google Maps & Google Calendar, galeri foto interaktif, serta buku ucapan & RSVP berbasis Firebase Firestore.",
         en: "A mobile-first digital circumcision invitation web application featuring an elegant navy-and-gold Islamic geometric aesthetic. Built with an animated split-door cover, dynamic guest personalization via URL query parameters (?to=), instant ID/EN language switching, background audio controls, live event countdown, Google Maps & Google Calendar integration, interactive photo gallery, and a real-time RSVP & guestbook powered by Firebase Firestore."
       },
-      thumbnail: "/assets/undangan-digital/khitan-titan/uk1.webp",
+      thumbnail: "/assets/project/undangan-digital/khitan-titan/uk1.webp",
       images: [
-        "/assets/undangan-digital/khitan-titan/uk1.webp",
-        "/assets/undangan-digital/khitan-titan/uk2.webp",
-        "/assets/undangan-digital/khitan-titan/uk3.webp",
-        "/assets/undangan-digital/khitan-titan/uk4.webp",
-        "/assets/undangan-digital/khitan-titan/uk5.webp",
-        "/assets/undangan-digital/khitan-titan/uk6.webp",
-        "/assets/undangan-digital/khitan-titan/uk7.webp",
-        "/assets/undangan-digital/khitan-titan/uk8.webp",
-        "/assets/undangan-digital/khitan-titan/uk9.webp",
+        "/assets/project/undangan-digital/khitan-titan/uk1.webp",
+        "/assets/project/undangan-digital/khitan-titan/uk2.webp",
+        "/assets/project/undangan-digital/khitan-titan/uk3.webp",
+        "/assets/project/undangan-digital/khitan-titan/uk4.webp",
+        "/assets/project/undangan-digital/khitan-titan/uk5.webp",
+        "/assets/project/undangan-digital/khitan-titan/uk6.webp",
+        "/assets/project/undangan-digital/khitan-titan/uk7.webp",
+        "/assets/project/undangan-digital/khitan-titan/uk8.webp",
+        "/assets/project/undangan-digital/khitan-titan/uk9.webp",
       ],
       tags: ["Vite", "JavaScript ES6+", "Tailwind CSS", "Firebase Firestore", "AOS"],
       liveUrl: "https://undangan-khitan-titan-mhahardika-ba.vercel.app/",
