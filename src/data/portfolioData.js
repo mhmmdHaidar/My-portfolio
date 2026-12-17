@@ -59,7 +59,7 @@ export const portfolioData = {
       skills: ["CodeIgniter 3", "PHP", "PostgreSQL", "Leaflet.js", "Highcharts", "jQuery & AJAX", "REST API"]
     },
     {
-      period: { id: "2024 - Sekarang", en: "2024 - Present" },
+      period: { id: "2024", en: "2024" },
       role: { id: "Full-Stack Web Developer", en: "Full-Stack Web Developer" },
       company: "Freelance / Independent Projects",
       description: {
