@@ -71,8 +71,8 @@ export default function Certificates() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className={`group bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col print:break-inside-avoid print:!opacity-100 print:!transform-none print:border-gray-200 print:shadow-none ${
-                  isHidden ? 'hidden print:flex' : ''
+                className={`group bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 print:break-inside-avoid print:!opacity-100 print:!transform-none print:border-gray-200 print:shadow-none ${
+                  isHidden ? 'hidden print:flex print:flex-col' : 'flex flex-col'
                 }`}
               >
                 {/* Certificate Image */}

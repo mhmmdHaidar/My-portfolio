@@ -107,8 +107,8 @@ export default function Projects() {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.35 }}
                     onClick={() => setSelectedProject(project)}
-                    className={`group cursor-pointer bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col md:block md:bg-transparent md:rounded-none md:overflow-visible md:border-0 md:shadow-none md:hover:shadow-none print:block print:bg-transparent print:rounded-none print:border-0 print:shadow-none print:break-inside-avoid print:mb-2 print:!opacity-100 print:!transform-none ${
-                      isHidden ? 'hidden print:block' : ''
+                    className={`group cursor-pointer bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 md:bg-transparent md:rounded-none md:overflow-visible md:border-0 md:shadow-none md:hover:shadow-none print:bg-transparent print:rounded-none print:border-0 print:shadow-none print:break-inside-avoid print:mb-2 print:!opacity-100 print:!transform-none ${
+                      isHidden ? 'hidden print:block' : 'flex flex-col md:block'
                     }`}
                   >
                     {/* Thumbnail */}
