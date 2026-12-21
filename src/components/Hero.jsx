@@ -1,8 +1,14 @@
 import React, { useMemo } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Code2, Terminal, Braces, Cpu, ArrowRight } from 'lucide-react';
+import { Code2, Terminal, Braces, Cpu, ArrowRight, ArrowDown, Github, Linkedin, Instagram } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
+
+const SOCIAL_ICONS = {
+  github: Github,
+  linkedin: Linkedin,
+  instagram: Instagram,
+};
 
 const FLOATING_SHAPES = [
   { Icon: Code2, size: 24, position: 'top-[10%] left-0 md:-left-12', delay: 0 },
@@ -29,7 +35,7 @@ function ExploreButton({ label }) {
 
 export default function Hero() {
   const { language, t } = useLanguage();
-  const { personal } = portfolioData;
+  const { personal, socials } = portfolioData;
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 500], [0, 150]);
 
@@ -66,6 +72,41 @@ export default function Hero() {
           backgroundSize: '32px 32px',
         }}
       />
+
+      {/* Right-side faded technical blueprint grid */}
+      <div
+        aria-hidden="true"
+        className="hidden md:block absolute inset-y-0 right-0 w-[55%] z-0 pointer-events-none print:hidden"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+          maskImage: 'radial-gradient(ellipse 85% 75% at 75% 50%, black 20%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 75% 50%, black 20%, transparent 100%)',
+        }}
+      />
+
+      {/* Subtle concentric orbital arcs behind right side */}
+      <div aria-hidden="true" className="hidden lg:block pointer-events-none z-0 print:hidden">
+        <div className="absolute top-1/2 -right-40 -translate-y-1/2 w-[680px] h-[680px] rounded-full border border-dashed border-white/[0.06]" />
+        <div className="absolute top-1/2 -right-64 -translate-y-1/2 w-[900px] h-[900px] rounded-full border border-white/[0.03]" />
+      </div>
+
+      {/* Minimalist coordinate crosshairs */}
+      <div
+        aria-hidden="true"
+        className="hidden xl:flex items-center gap-2 absolute top-28 right-24 z-0 font-mono text-[10px] tracking-[0.2em] text-white/25 pointer-events-none select-none print:hidden"
+      >
+        <span className="text-white/40">+</span>
+        <span>6°10&apos;S 106°38&apos;E</span>
+      </div>
+      <div
+        aria-hidden="true"
+        className="hidden xl:flex items-center gap-2 absolute bottom-10 right-24 z-0 font-mono text-[10px] tracking-[0.2em] text-white/25 pointer-events-none select-none print:hidden"
+      >
+        <span className="text-white/40">+</span>
+        <span>TANGERANG, ID</span>
+      </div>
 
       {/* Floating particles */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none print:hidden">
@@ -271,6 +312,50 @@ export default function Hero() {
         >
           <ExploreButton label={t('btn_explore')} />
         </motion.div>
+      </div>
+
+      {/* Right-Edge Vertical Editorial Rail */}
+      <div className="hidden xl:flex flex-col items-center justify-between absolute right-6 top-28 bottom-10 z-30 print:hidden">
+        <div className="flex flex-col items-center gap-3">
+          {socials.map((s) => {
+            const Icon = SOCIAL_ICONS[s.name.toLowerCase()];
+            if (!Icon) return null;
+            return (
+              <a
+                key={s.name}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.name}
+                className="w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 text-white/60 hover:text-white hover:bg-white/10 hover:border-white/25 flex items-center justify-center transition-all"
+              >
+                <Icon size={15} />
+              </a>
+            );
+          })}
+        </div>
+
+        <div aria-hidden="true" className="w-px flex-1 my-5 bg-gradient-to-b from-white/15 via-white/5 to-white/15" />
+
+        <a
+          href="#about"
+          aria-label="Scroll to about section"
+          className="flex flex-col items-center gap-2 text-white/45 hover:text-white transition-colors group"
+        >
+          <span
+            className="font-mono text-[10px] tracking-[0.25em] uppercase select-none"
+            style={{ writingMode: 'vertical-rl' }}
+          >
+            SCROLL
+          </span>
+          <motion.span
+            animate={{ y: [0, 5, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="inline-flex"
+          >
+            <ArrowDown size={13} />
+          </motion.span>
+        </a>
       </div>
     </section>
   );
