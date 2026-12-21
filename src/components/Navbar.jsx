@@ -30,9 +30,23 @@ export default function Navbar({ activeSection, isDarkSection }) {
 
   const headerBackground = scrolled
     ? isDarkSection
-      ? 'bg-slate-950/75 backdrop-blur-md border-b border-white/10'
+      ? 'bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/10'
       : 'bg-[#f8f8f8]/85 backdrop-blur-md border-b border-black/5'
     : 'bg-transparent';
+
+  const handleMobileNavClick = (event, href) => {
+    event.preventDefault();
+    setMobileMenuOpen(false);
+    const targetId = href.replace('#', '');
+    window.setTimeout(() => {
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.location.hash = href;
+      }
+    }, 120);
+  };
 
   const whatsappUrl = `https://wa.me/${portfolioData.personal.phone.replace(/[^0-9]/g, '')}`;
   const instagramUrl = portfolioData.socials.find((s) => s.name === 'Instagram')?.url || '#';
@@ -156,14 +170,15 @@ export default function Navbar({ activeSection, isDarkSection }) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-white border-b border-gray-200 px-6 pb-6 overflow-hidden"
+              transition={{ duration: 0.2 }}
+              className="relative z-50 md:hidden bg-white border-b border-gray-200 shadow-lg px-6 pb-6 overflow-hidden pointer-events-auto"
             >
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-3 text-sm font-medium text-gray-700 hover:text-black border-b border-gray-100"
+                  onClick={(e) => handleMobileNavClick(e, link.href)}
+                  className="block w-full py-3.5 text-sm font-medium text-gray-700 hover:text-black active:text-black border-b border-gray-100 touch-manipulation"
                 >
                   {link.name}
                 </a>
@@ -174,7 +189,7 @@ export default function Navbar({ activeSection, isDarkSection }) {
                   setMobileMenuOpen(false);
                   setIsContactModalOpen(true);
                 }}
-                className="mt-4 block w-full text-center py-3 bg-black text-white rounded-full text-sm font-semibold"
+                className="mt-4 block w-full text-center py-3 bg-black text-white rounded-full text-sm font-semibold touch-manipulation"
               >
                 {t('btn_lets_talk')}
               </button>
@@ -182,6 +197,20 @@ export default function Navbar({ activeSection, isDarkSection }) {
           )}
         </AnimatePresence>
       </header>
+
+      {/* Mobile Menu Outside-Tap Backdrop */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 z-40 bg-black/20 md:hidden print:hidden"
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
 
       {/* Contact Modal */}
       <AnimatePresence>

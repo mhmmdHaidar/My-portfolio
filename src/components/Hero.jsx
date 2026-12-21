@@ -50,12 +50,12 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen bg-gradient-to-br from-slate-950 via-[#0e0e1a] to-[#0a0c1a] flex flex-col justify-between overflow-hidden print:bg-white print:block print:min-h-0 print:h-auto print:overflow-visible"
+      className="relative min-h-screen bg-[#0a0a0a] flex flex-col justify-between overflow-hidden print:bg-white print:block print:min-h-0 print:h-auto print:overflow-visible"
     >
       {/* Dynamic background glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-indigo-500/20 via-blue-900/10 to-transparent pointer-events-none z-0 print:hidden" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-cyan-500/20 via-transparent to-transparent pointer-events-none z-0 print:hidden" />
-      <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-purple-600/20 blur-[120px] rounded-full pointer-events-none z-0 print:hidden" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-white/[0.03] via-transparent to-transparent pointer-events-none z-0 print:hidden" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-blue-600/10 via-transparent to-transparent pointer-events-none z-0 print:hidden" />
+      <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-white/[0.02] blur-[120px] rounded-full pointer-events-none z-0 print:hidden" />
       <div className="absolute bottom-[-10%] right-1/4 w-[600px] h-[600px] bg-blue-600/10 blur-[130px] rounded-full pointer-events-none z-0 print:hidden" />
 
       {/* Subtle dot matrix grid */}
@@ -229,7 +229,7 @@ export default function Hero() {
             </motion.div>
 
             <div className="w-full h-full rounded-full overflow-hidden shadow-2xl relative">
-              <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent z-10 print:hidden" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent z-10 print:hidden" />
               <motion.img
                 initial={{ scale: 1.95, y: '0%', filter: 'blur(4px)' }}
                 animate={{ scale: 1.65, y: '-8%', filter: 'blur(0px)' }}
