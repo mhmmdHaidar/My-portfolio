@@ -542,6 +542,17 @@ export const portfolioData = {
   ],
   certificates: [
     {
+      id: "cert-7",
+      image: "/assets/certificates/firewall_h3c.webp",
+      title: "Training Firewall H3C",
+      issuer: "Ditjen Bangda Kemendagri × H3C × PT DNI",
+      year: "2026",
+      description: {
+        id: "Sertifikat kehadiran pelatihan Pengelolaan dan Implementasi Firewall H3C untuk Keamanan Jaringan Pemerintah Daerah sebagai Peserta Magang Subdit SPID Ditjen Bina Pembangunan Daerah Kemendagri RI, diselenggarakan bersama H3C dan PT Digikarsa Nusantara Internasional pada 18 Desember 2026.",
+        en: "Certificate of attendance for the H3C Firewall Management and Implementation for Regional Government Network Security training as a Subdit SPID Intern at Ditjen Bina Pembangunan Daerah, Ministry of Home Affairs RI, held in collaboration with H3C and PT Digikarsa Nusantara Internasional on December 18, 2026."
+      }
+    },
+    {
       id: "cert-6",
       image: "/assets/certificates/audit_it.webp",
       title: "Sharing Knowledge — Behind the System: How IT Audit Uncovers the Facts",
